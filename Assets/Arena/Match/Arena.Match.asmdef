@@ -1,0 +1,7 @@
+{
+    "name": "Arena.Match",
+    "rootNamespace": "Arena.Match",
+    "references": [],
+    "autoReferenced": true,
+    "noEngineReferences": true
+}
