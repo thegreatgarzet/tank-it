@@ -30,3 +30,7 @@
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Photon Fusion: o SDK e o App ID ficam fora do git (veja o README)
+/[Aa]ssets/Photon/
+/[Aa]ssets/Photon.meta

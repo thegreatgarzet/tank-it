@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Room.uss" />
+    <ui:VisualElement name="menu" class="menu" picking-mode="Ignore">
+        <ui:VisualElement class="panel">
+            <ui:Label text="Arena" class="title" />
+            <ui:Button name="create" text="Criar sala" class="button button--primary" />
+            <ui:Label text="ou entre com um código" class="hint" />
+            <ui:TextField name="code" max-length="12" class="code-field" />
+            <ui:Button name="join" text="Entrar" class="button" />
+            <ui:Label name="message" class="message" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="room" class="room-bar" picking-mode="Ignore">
+        <ui:VisualElement>
+            <ui:Label text="Código da sala" class="hint" />
+            <ui:Label name="room-code" class="room-code" />
+        </ui:VisualElement>
+        <ui:Label name="room-players" class="room-players" />
+        <ui:Button name="leave" text="Sair" class="button" />
+    </ui:VisualElement>
+</ui:UXML>
