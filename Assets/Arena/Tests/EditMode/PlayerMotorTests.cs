@@ -48,9 +48,6 @@ namespace Arena.Tests
         [Test]
         public void EncostadoNaParede_AindaDesliza()
         {
-            // TODO 4: comece encostado na parede da direita, ande na diagonal (1, 1)
-            // e confira que o x não muda e o y aumenta. Depois apague o Assert.Fail.
-
             Vector2 spawnPos = new Vector2(PlayerMotor.Bounds.xMax - PlayerMotor.Radius, PlayerMotor.Bounds.yMin + PlayerMotor.Radius);
 
             Vector2 result = PlayerMotor.Step(spawnPos, new Vector2(1,1), 100f);

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace Arena.Movement
 {
@@ -17,20 +18,33 @@ namespace Arena.Movement
         /// <summary>Devolve a nova posição do jogador depois de um tick.</summary>
         public static Vector2 Step(Vector2 position, Vector2 input, float deltaTime)
         {
-            // TODO 1:
-            //  - Ande Speed unidades por segundo na direção do input.
-            //  - O tamanho do input nunca vale mais que 1. Isso corrige a diagonal e barra input adulterado.
-            //    Um input menor que 1 (analógico pela metade) continua mais lento.
-            //  - O corpo inteiro fica dentro de Bounds: considere o Radius.
-
+            // O tamanho do input nunca vale mais que 1. Isso corrige a diagonal e barra input adulterado.
             Vector2 clampedInput = Vector2.ClampMagnitude(input,1f);
 
             Vector2 newPos = position + (clampedInput * Speed) * deltaTime;
 
-            newPos.x = Mathf.Clamp(newPos.x, Bounds.xMin + Radius, Bounds.xMax - Radius);
-            newPos.y = Mathf.Clamp(newPos.y, Bounds.yMin + Radius, Bounds.yMax - Radius);
+            newPos = KeepInside(newPos);
 
             return newPos;
+        }
+
+        /// <summary>Move o jogador com uma velocidade qualquer, em unidades por segundo. Usado no knockback.</summary>
+        public static Vector2 Push(Vector2 position, Vector2 velocity, float deltaTime)
+        {
+            // TODO 1: parecido com o Step, mas a velocidade já vem pronta: não há Speed nem limite de tamanho.
+            //  - Ande "velocity" unidades por segundo.
+            //  - O corpo inteiro continua dentro de Bounds. O Step já faz essa conta: em vez de copiar,
+            //    leve o clamp para um método privado (por exemplo KeepInside) e chame dos dois lugares.
+            
+            return KeepInside(position + (velocity * deltaTime));
+        }
+
+        public static Vector2 KeepInside(Vector2 position)
+        {
+            position.x = Mathf.Clamp(position.x, Bounds.xMin + Radius, Bounds.xMax - Radius);
+            position.y = Mathf.Clamp(position.y, Bounds.yMin + Radius, Bounds.yMax - Radius);
+
+            return position;
         }
     }
 }
