@@ -3,6 +3,7 @@
     "rootNamespace": "Arena.Tests",
     "references": [
         "Arena.Match",
+        "Arena.Movement",
         "Arena.Room",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"

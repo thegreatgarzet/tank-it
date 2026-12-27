@@ -6,9 +6,10 @@ Em desenvolvimento.
 
 - `Assets/Arena/Match`: regras da partida em C# puro, sem depender da Unity
 - `Assets/Arena/Room`: código da sala, também em C# puro
-- `Assets/Arena/Network`: conexão, spawn e controller da sala (Fusion)
+- `Assets/Arena/Movement`: cálculo do movimento, igual no host e no cliente
+- `Assets/Arena/Network`: conexão, spawn, input e movimento (Fusion)
 - `Assets/Arena/UI`: telas em UI Toolkit, sem conhecer a rede
-- `Assets/Arena/Tests/EditMode`: testes das regras e do código da sala
+- `Assets/Arena/Tests/EditMode`: testes das regras, do código da sala e do movimento
 
 ## Rodar
 

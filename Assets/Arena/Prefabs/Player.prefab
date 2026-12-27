@@ -194,6 +194,7 @@ GameObject:
   - component: {fileID: 4142981209307582385}
   - component: {fileID: 8791818753895475195}
   - component: {fileID: 1487369320052539302}
+  - component: {fileID: 5359884432278411738}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -238,6 +239,7 @@ MonoBehaviour:
   NetworkedBehaviours:
   - {fileID: 8791818753895475195}
   - {fileID: 1487369320052539302}
+  - {fileID: 5359884432278411738}
   ForceRemoteRenderTimeframe: 0
 --- !u!114 &8791818753895475195
 MonoBehaviour:
@@ -294,3 +296,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Arena.Network.PlayerView
   _body: {fileID: 7961860826758333573}
   _localPlayerRing: {fileID: 8255857865607840610}
+--- !u!114 &5359884432278411738
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8735317988547046025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21120c3d21dfa49478034545d767d458, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Arena.Network.PlayerMovement

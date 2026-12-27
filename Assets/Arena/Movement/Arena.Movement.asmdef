@@ -1,0 +1,7 @@
+{
+    "name": "Arena.Movement",
+    "rootNamespace": "Arena.Movement",
+    "references": [],
+    "autoReferenced": true,
+    "noEngineReferences": false
+}

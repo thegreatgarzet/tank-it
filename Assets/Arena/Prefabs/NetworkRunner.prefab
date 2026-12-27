@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6407561363778369148}
   - component: {fileID: 8755377091801279657}
   - component: {fileID: 1073428478981027637}
+  - component: {fileID: 4206906937005121204}
   m_Layer: 0
   m_Name: NetworkRunner
   m_TagString: Untagged
@@ -140,3 +141,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Arena.Network.PlayerSpawner
   _playerPrefab: {fileID: 4142981209307582385, guid: f494740cf7dfa6e448eb8ebb90d409a9, type: 3}
+--- !u!114 &4206906937005121204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7222001551673367095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a0000f56e2203f4a86048288b3d0923, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Arena.Network.PlayerInputReader
+  _moveAction: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
