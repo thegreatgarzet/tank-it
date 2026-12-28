@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 1073428478981027637}
   - component: {fileID: 4206906937005121204}
   - component: {fileID: 6739668441149279702}
+  - component: {fileID: 2361875821166402141}
   m_Layer: 0
   m_Name: NetworkRunner
   m_TagString: Untagged
@@ -168,3 +169,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95feca94f6d321740a5715a0f57d4032, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Arena.Network.CombatResolver
+--- !u!114 &2361875821166402141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7222001551673367095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7064ae58121c0646a225913840aee9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Arena.Network.MatchSpawner
+  _matchPrefab: {fileID: 5515782534312313596, guid: 14759322dd2d9044aaa9918d7f836ed9, type: 3}

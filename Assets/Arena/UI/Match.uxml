@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Room.uss" />
+    <Style src="Match.uss" />
+    <ui:VisualElement name="match" class="match" picking-mode="Ignore">
+        <ui:VisualElement class="hud" picking-mode="Ignore">
+            <ui:VisualElement name="scores" class="scores" picking-mode="Ignore" />
+            <ui:Label name="clock" class="clock" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="center" picking-mode="Ignore">
+            <ui:Label name="title" class="match-title" picking-mode="Ignore" />
+            <ui:Label name="subtitle" class="match-subtitle" picking-mode="Ignore" />
+            <ui:Button name="start" class="button button--primary" />
+        </ui:VisualElement>
+        <ui:Label name="death-notice" class="death-notice" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

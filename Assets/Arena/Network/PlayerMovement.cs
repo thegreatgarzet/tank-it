@@ -9,9 +9,6 @@ namespace Arena.Network
     public class PlayerMovement : NetworkBehaviour
     {
         [Networked] public Vector2 KnockbackVelocity { get; private set; }
-        // TODO 4a: declare aqui a velocidade do empurrão, um Vector2 chamado KnockbackVelocity.
-        //  Ela precisa voltar junto com a posição quando o Fusion refaz os ticks. Uma variável comum não volta.
-        //  Veja como PlayerStatus declara Health.
 
         private PlayerStatus _status;
 
@@ -20,7 +17,6 @@ namespace Arena.Network
         /// <summary>Começa um empurrão. Só o host chama, quando um tiro acerta este jogador.</summary>
         public void AddKnockback(Vector2 direction)
         {
-            // TODO 4b: guarde em KnockbackVelocity a direção vezes Knockback.Speed.
             KnockbackVelocity = direction * Knockback.Speed;
         }
 
@@ -31,9 +27,7 @@ namespace Arena.Network
         /// </summary>
         public override void FixedUpdateNetwork()
         {
-            // TODO 4c: quem está morto (_status.IsAlive) não anda. Zere o empurrão dele e saia do método.
-
-            if (!_status.IsAlive)
+            if (!_status.CanMove)
             {
                 KnockbackVelocity = Vector2.zero;
                 return;
@@ -48,8 +42,6 @@ namespace Arena.Network
 
             transform.position = PlayerMotor.Push(transform.position, KnockbackVelocity, Runner.DeltaTime);
             KnockbackVelocity = Knockback.Decay(KnockbackVelocity, Runner.DeltaTime);
-            // TODO 4d: aplique o empurrão deste tick com PlayerMotor.Push e depois freie com Knockback.Decay.
-            //  Fica fora do if: o empurrão acontece mesmo em um tick sem input.
         }
     }
 }

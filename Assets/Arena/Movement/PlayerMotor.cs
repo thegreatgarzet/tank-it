@@ -31,11 +31,6 @@ namespace Arena.Movement
         /// <summary>Move o jogador com uma velocidade qualquer, em unidades por segundo. Usado no knockback.</summary>
         public static Vector2 Push(Vector2 position, Vector2 velocity, float deltaTime)
         {
-            // TODO 1: parecido com o Step, mas a velocidade já vem pronta: não há Speed nem limite de tamanho.
-            //  - Ande "velocity" unidades por segundo.
-            //  - O corpo inteiro continua dentro de Bounds. O Step já faz essa conta: em vez de copiar,
-            //    leve o clamp para um método privado (por exemplo KeepInside) e chame dos dois lugares.
-            
             return KeepInside(position + (velocity * deltaTime));
         }
 

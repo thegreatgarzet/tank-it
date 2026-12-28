@@ -14,9 +14,6 @@ namespace Arena.Movement
         /// <summary>Devolve a velocidade do empurrão depois de um tick de freio.</summary>
         public static Vector2 Decay(Vector2 velocity, float deltaTime)
         {
-            // TODO 2: diminua o tamanho da velocidade em Deceleration * deltaTime, sem mudar a direção.
-            //  - Ela para em zero: nunca passa dele e volta no sentido contrário.
-            //  - Dica: o Vector2 tem um método que anda de um valor até outro com um passo máximo.
             return Vector2.MoveTowards(velocity, Vector2.zero, Deceleration * deltaTime);
         }
     }

@@ -15,7 +15,9 @@
             <ui:Label text="Código da sala" class="hint" />
             <ui:Label name="room-code" class="room-code" />
         </ui:VisualElement>
-        <ui:Label name="room-players" class="room-players" />
-        <ui:Button name="leave" text="Sair" class="button" />
+        <ui:VisualElement class="room-actions">
+            <ui:Label name="room-players" class="room-players" />
+            <ui:Button name="leave" text="Sair" class="button" />
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

@@ -13,9 +13,15 @@ namespace Arena.Network
 
         [Networked] public int Health { get; private set; }
         [Networked] public int Score { get; private set; }
+        [Networked] public NetworkBool IsWinner { get; private set; }
         [Networked] private TickTimer RespawnTimer { get; set; }
 
+        public int PlayerId => Object.InputAuthority.PlayerId;
         public bool IsAlive => Health > 0;
+
+        // Sem partida ainda (objeto a caminho), ninguém anda nem atira.
+        public bool CanMove => IsAlive && Runner.GetMatch() != null && Runner.GetMatch().AllowsMovement;
+        public bool CanFight => IsAlive && Runner.GetMatch() != null && Runner.GetMatch().AllowsCombat;
 
         private HitboxRoot _hitboxRoot;
         private Vector3 _spawnPoint;
@@ -40,6 +46,7 @@ namespace Arena.Network
             {
                 RespawnTimer = TickTimer.CreateFromSeconds(Runner, RespawnDelay);
                 _hitboxRoot.HitboxRootActive = false;
+                Runner.GetMatch().AnnounceDeath(PlayerId);
             }
         }
 
@@ -47,6 +54,22 @@ namespace Arena.Network
         {
             if (!HasStateAuthority || IsAlive || !RespawnTimer.Expired(Runner)) return;
 
+            Respawn();
+        }
+
+        /// <summary>Volta ao começo para uma partida nova. Só o host chama.</summary>
+        public void ResetForMatch()
+        {
+            Score = 0;
+            IsWinner = false;
+            Respawn();
+        }
+
+        /// <summary>Marca o resultado no fim da partida. Só o host chama.</summary>
+        public void SetWinner(bool isWinner) => IsWinner = isWinner;
+
+        private void Respawn()
+        {
             Health = MaxHealth;
             _hitboxRoot.HitboxRootActive = true;
             GetComponent<NetworkTransform>().Teleport(_spawnPoint);
@@ -54,7 +77,7 @@ namespace Arena.Network
 
         public PlayerState GetPlayerState()
         {
-            return new PlayerState(Object.InputAuthority.PlayerId, Health, Score);
+            return new PlayerState(PlayerId, Health, Score);
         }
     }
 }

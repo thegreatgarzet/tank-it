@@ -4,12 +4,12 @@ Arena 2D top-down para 2 a 4 jogadores, com autoridade do host. Feita em Unity 6
 
 Em desenvolvimento.
 
-- `Assets/Arena/Match`: regras da partida em C# puro, sem depender da Unity
+- `Assets/Arena/Match`: regras, fases e placar da partida em C# puro, sem depender da Unity
 - `Assets/Arena/Room`: código da sala, também em C# puro
 - `Assets/Arena/Movement`: cálculo do movimento e do empurrão, igual no host e no cliente
-- `Assets/Arena/Network`: conexão, spawn, input, movimento e combate (Fusion)
+- `Assets/Arena/Network`: conexão, spawn, input, movimento, combate e partida (Fusion)
 - `Assets/Arena/UI`: telas em UI Toolkit, sem conhecer a rede
-- `Assets/Arena/Tests/EditMode`: testes das regras, do código da sala e do movimento
+- `Assets/Arena/Tests/EditMode`: testes das regras, do placar, do código da sala e do movimento
 
 ## Rodar
 

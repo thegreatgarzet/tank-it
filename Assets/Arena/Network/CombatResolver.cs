@@ -21,23 +21,13 @@ namespace Arena.Network
         {
             if (_hits.Count == 0) return;
 
-            // TODO 6: ligue a rede às regras que você escreveu na etapa 1.
-            //
-            // Passo 1 - LER: para cada PlayerStatus de GetPlayers(), crie um PlayerState (id, vida, pontos).
-            //   O id tem que ser o mesmo do TODO 5: Object.InputAuthority.PlayerId.
-            //
-
-            foreach(PlayerStatus p in GetPlayers())
+            foreach(PlayerStatus p in Runner.GetPlayers())
             {
                 _currentPlayerStates.Add(p.GetPlayerState());
                 _currentPlayerSet.Add(p.Object.InputAuthority.PlayerId, p);
             }
 
-            // Passo 2 - RESOLVER: chame MatchRules.ResolveTick com os PlayerState e _hits.
-            //
             MatchRules.ResolveTick(_currentPlayerStates, _hits);
-            // Passo 3 - GRAVAR: devolva a vida e os pontos de cada um com PlayerStatus.Apply.
-
 
             foreach(PlayerState p in _currentPlayerStates)
             {
@@ -47,21 +37,6 @@ namespace Arena.Network
             _hits.Clear();
             _currentPlayerSet.Clear();
             _currentPlayerStates.Clear();
-        }
-
-        private List<PlayerStatus> GetPlayers()
-        {
-            List<PlayerStatus> players = new List<PlayerStatus>();
-
-            foreach (PlayerRef player in Runner.ActivePlayers)
-            {
-                if (Runner.TryGetPlayerObject(player, out NetworkObject playerObject))
-                {
-                    players.Add(playerObject.GetComponent<PlayerStatus>());
-                }
-            }
-
-            return players;
         }
     }
 }

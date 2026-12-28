@@ -78,7 +78,8 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    padding: 16px 24px;
+    height: 100px;
+    padding: 0 24px;
     background-color: rgba(20, 23, 32, 0.8);
 }
 
@@ -94,7 +95,13 @@
     -unity-font-style: bold;
 }
 
+.room-actions {
+    flex-direction: row;
+    align-items: center;
+}
+
 .room-players {
-    font-size: 22px;
-    color: rgb(240, 242, 248);
+    margin-right: 16px;
+    font-size: 18px;
+    color: rgb(160, 168, 186);
 }

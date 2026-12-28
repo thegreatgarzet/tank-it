@@ -36,9 +36,6 @@ namespace Arena.Network
             newInputData.Move = currentInput;
             newInputData.Fire = fired;
             newInputData.Aim = aimDirection;
-            // TODO 3: preencha também Aim e Fire, antes do Set.
-            //  - Aim: o método ReadAim, logo abaixo, já devolve a direção do personagem até o mouse.
-            //  - Fire: _fireAction.action tem o método IsPressed(), que devolve um bool.
 
             input.Set(newInputData);
         }
