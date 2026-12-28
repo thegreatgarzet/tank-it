@@ -4,8 +4,6 @@
 
 Arena de tanques 2D, vista de cima, para 2 a 4 jogadores, com autoridade do host. Feita em Unity 6.3 e Photon Fusion 2.1.
 
-<!-- TODO 8: vídeo curto aqui, com atraso simulado -->
-
 Cada partida dura 2 minutos ou até alguém fazer 10 pontos. Quem cai pode voltar em até 60 segundos com os mesmos pontos.
 
 ## Telas
