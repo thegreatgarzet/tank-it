@@ -1,3 +1,4 @@
+using Arena.Movement;
 using Arena.UI;
 using Fusion;
 using UnityEngine;
@@ -11,6 +12,8 @@ namespace Arena.Network
     public class PlayerView : NetworkBehaviour
     {
         private const float BodyTurnSpeed = 720f; // Graus por segundo.
+        private const float HealthBarDistance = 0.85f;
+        private const float HealthBarMargin = 0.15f;
 
         [SerializeField] private SpriteRenderer _body;
         [SerializeField] private SpriteRenderer _turret;
@@ -44,11 +47,19 @@ namespace Arena.Network
             _healthFill.localScale = new Vector3(health, 1f, 1f);
             _healthFill.localPosition = new Vector3((health - 1f) / 2f, 0f, 0f); // Esvazia da direita para a esquerda.
             _healthBar.SetActive(_status.IsAlive);
+            PlaceHealthBar();
 
             _body.enabled = _status.IsAlive;
             _turret.enabled = _status.IsAlive;
             Turn();
             _localPlayerRing.SetActive(HasInputAuthority && _status.IsAlive);
+        }
+
+        // Fica acima do tanque. Perto da parede de cima, vai para baixo, para não cobrir o placar.
+        private void PlaceHealthBar()
+        {
+            bool fitsAbove = transform.position.y + HealthBarDistance + HealthBarMargin < PlayerMotor.Bounds.yMax;
+            _healthBar.transform.localPosition = new Vector3(0f, fitsAbove ? HealthBarDistance : -HealthBarDistance, 0f);
         }
 
         private void Turn()

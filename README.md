@@ -8,6 +8,14 @@ Arena de tanques 2D, vista de cima, para 2 a 4 jogadores, com autoridade do host
 
 Cada partida dura 2 minutos ou até alguém fazer 10 pontos. Quem cai pode voltar em até 60 segundos com os mesmos pontos.
 
+## Telas
+
+![Combate com três jogadores, visto pelo Jogador 2](Docs/screenshots/01-combate.png)
+
+| Aquecimento | Acerto | Fim da partida |
+|---|---|---|
+| ![Sala com três jogadores esperando o host](Docs/screenshots/04-aquecimento.png) | ![Tiro acertando outro tanque](Docs/screenshots/02-tiro-certeiro.png) | ![Aviso de quem venceu](Docs/screenshots/05-fim-de-partida.png) |
+
 ## Controles
 
 | Ação | Tecla |
