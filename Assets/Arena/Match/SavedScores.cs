@@ -15,7 +15,6 @@ namespace Arena.Match
         /// <summary>Guarda os pontos. Se a chave já existe, o valor novo substitui o antigo.</summary>
         public void Save(string playerKey, int score, float now)
         {
-            // TODO 1b: guarde os pontos, que valem até now + KeepSeconds.
             savedScores[playerKey] = (score, now);
         }
 
