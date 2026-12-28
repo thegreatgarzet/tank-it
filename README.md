@@ -2,14 +2,44 @@
 
 Arena 2D top-down para 2 a 4 jogadores, com autoridade do host. Feita em Unity 6.3 e Photon Fusion 2.1.
 
-Em desenvolvimento.
+<!-- TODO 8: vídeo curto aqui, com atraso simulado -->
+
+Cada partida dura 2 minutos ou até alguém fazer 10 pontos. Quem cai pode voltar em até 60 segundos com os mesmos pontos.
+
+## Como a rede funciona
+
+- **O host decide.** O cliente envia só a direção, a mira e o botão de tiro. Posição, dano e pontos são calculados no host.
+- **O próprio personagem responde na hora.** O cliente prevê o movimento e o traço do tiro. Quando o estado do host chega, o Fusion corrige e refaz os ticks seguintes.
+- **O tiro vale onde quem atirou via o alvo.** O host volta os alvos no tempo (lag compensation), com limite de 500 ms.
+- **Mortes no mesmo tick são justas.** Os acertos são juntados e resolvidos no fim do tick, então a ordem dos jogadores não muda o resultado.
+- **Placar e relógio são estado, o aviso de morte é RPC.** Quem entra no meio da partida recebe o placar atual, sem os avisos antigos.
+- **A reconexão usa um token secreto**, porque o id do jogador muda a cada entrada.
+
+## Medições
+
+Feitas no Editor, com 3 jogadores no mesmo computador. As de rede, com 150 ms de atraso simulado.
+
+| | Antes | Depois |
+|---|---|---|
+| Resposta do próprio personagem (sem e com predição) | 250 ms | 28 ms |
+| Tiros certos em alvo andando (histórico de 200 e de 500 ms) | 22 de 29 | 29 de 29 |
+| Memória criada pelo placar, por quadro | 1.604 B | 8 B |
+| Tempo do placar, por quadro | 0,064 ms | 0,012 ms |
+
+## Limites conhecidos
+
+- Se o host sai, a partida acaba: não há troca de host.
+- O token vale até o jogo fechar. Quem fecha e abre de novo entra como jogador novo.
+- Mira só com mouse. Controle por toque é o próximo passo.
+
+## Organização
 
 - `Assets/Arena/Match`: regras, fases e placar da partida em C# puro, sem depender da Unity
 - `Assets/Arena/Room`: código da sala, também em C# puro
 - `Assets/Arena/Movement`: cálculo do movimento e do empurrão, igual no host e no cliente
 - `Assets/Arena/Network`: conexão, spawn, input, movimento, combate e partida (Fusion)
 - `Assets/Arena/UI`: telas em UI Toolkit, sem conhecer a rede
-- `Assets/Arena/Tests/EditMode`: testes das regras, do placar, do código da sala e do movimento
+- `Assets/Arena/Tests/EditMode`: testes das regras, do placar, da reconexão, do código da sala e do movimento
 
 ## Rodar
 
