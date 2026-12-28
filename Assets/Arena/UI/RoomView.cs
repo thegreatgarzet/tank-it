@@ -56,6 +56,9 @@ namespace Arena.UI
             _roomCode.text = code;
         }
 
+        /// <summary>Deixa o código pronto no campo, para voltar à sala com um clique.</summary>
+        public void SetCode(string code) => _codeField.value = code;
+
         public void SetPlayerCount(int count, int max) => _roomPlayers.text = $"{count}/{max} jogadores";
 
         private void SetBusy(bool busy, string message)

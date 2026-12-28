@@ -34,6 +34,7 @@ namespace Arena.Network
             if (players.Count < MatchFlow.MinPlayers) return;
 
             foreach (PlayerStatus player in players) player.ResetForMatch();
+            Runner.GetComponent<PlayerSpawner>().ForgetSavedScores();
 
             Phase = MatchPhase.Countdown;
             PhaseTimer = TickTimer.CreateFromSeconds(Runner, CountdownSeconds);
@@ -43,21 +44,12 @@ namespace Arena.Network
         {
             if (!HasStateAuthority) return;
 
-            // TODO 4: troque de fase na hora certa. Use PhaseTimer.Expired(Runner) para saber se o tempo acabou.
-            //
-            // 4a - Contagem: em Countdown, quando o tempo acabar, passe para Playing
-            //      e comece um PhaseTimer novo, de MatchSeconds.
-            //
-
             if(PhaseTimer.Expired(Runner) && Phase == MatchPhase.Countdown)
             {
                 Phase = MatchPhase.Playing;
 
                 PhaseTimer = TickTimer.CreateFromSeconds(Runner, MatchSeconds);
             }
-
-            // 4b - Fim: em Playing, pergunte a MatchFlow.ShouldEnd se acabou. Se sim, chame EndMatch().
-            //      GetPlayerStates(), logo abaixo, já devolve a lista de PlayerState.
 
             if (Phase == MatchPhase.Playing)
             {
@@ -70,11 +62,6 @@ namespace Arena.Network
 
         private void EndMatch()
         {
-            // TODO 5: encerre a partida.
-            //  - MatchRules.GetWinners, da etapa 1, devolve os ids dos vencedores.
-            //  - Para cada PlayerStatus de Runner.GetPlayers(), chame SetWinner(true) ou SetWinner(false).
-            //  - Passe para a fase Ended e zere o relógio com TickTimer.None.
-
             List<int> winners = MatchRules.GetWinners(GetPlayerStates());
 
             foreach (PlayerStatus player in Runner.GetPlayers())
@@ -90,14 +77,7 @@ namespace Arena.Network
         /// <summary>Avisa a todos que um jogador morreu. Só o host chama.</summary>
         public void AnnounceDeath(int playerId)
         {
-            // TODO 6: o aviso "Jogador 2 foi eliminado" vai por RPC, porque é um evento passageiro:
-            //         quem entrar depois não precisa dele.
-            //  1. Crie abaixo um método void RPC_PlayerDied(int playerId), que só dispara o evento PlayerDied.
-            //  2. Ponha nele o atributo [Rpc(quem pode enviar, quem recebe)].
-            //     Envia: RpcSources.StateAuthority (só o host). Recebe: RpcTargets.All.
-            //  3. Chame esse método aqui.
             RPC_PlayerDied(playerId);
-
         }
 
         [Rpc(RpcSources.StateAuthority, RpcTargets.All)]

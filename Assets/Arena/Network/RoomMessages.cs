@@ -10,7 +10,8 @@ namespace Arena.Network
         public const string GameNotFound = "Sala não encontrada";
         public const string GameFull = "Sala cheia";
         public const string DisconnectedByPluginLogic = "O Host encerrou a sessão";
-        public const string Unknown = "Não foi possivel iniciar a partida. Motivo: ";
+        public const string ConnectionLost = "A conexão caiu. Entre de novo para continuar com os seus pontos.";
+        public const string Unknown = "Não foi possível iniciar a partida. Motivo: ";
 
         public static string For(ShutdownReason reason)
         {
@@ -24,6 +25,9 @@ namespace Arena.Network
                     return GameFull;
                 case ShutdownReason.DisconnectedByPluginLogic:
                     return DisconnectedByPluginLogic;
+                case ShutdownReason.ConnectionTimeout:
+                case ShutdownReason.PhotonCloudTimeout:
+                    return ConnectionLost;
 
             }
 

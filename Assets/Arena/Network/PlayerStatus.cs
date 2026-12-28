@@ -11,6 +11,8 @@ namespace Arena.Network
         public const int MaxHealth = 100;
         public const float RespawnDelay = 2f;
 
+        /// <summary>De 1 a 4: define o nome, a cor e o ponto de nascimento.</summary>
+        [Networked] public int Number { get; private set; }
         [Networked] public int Health { get; private set; }
         [Networked] public int Score { get; private set; }
         [Networked] public NetworkBool IsWinner { get; private set; }
@@ -32,7 +34,17 @@ namespace Arena.Network
             _spawnPoint = transform.position;
 
             if (HasStateAuthority) Health = MaxHealth;
+
+            Runner.GetPlayers().Add(this);
         }
+
+        public override void Despawned(NetworkRunner runner, bool hasState) => runner.GetPlayers().Remove(this);
+
+        /// <summary>Devolve os pontos de quem caiu e voltou. Só o host chama.</summary>
+        public void RestoreScore(int score) => Score = score;
+
+        /// <summary>Só o host chama, ao criar o personagem.</summary>
+        public void SetNumber(int number) => Number = number;
 
         /// <summary>Grava o resultado do tick. Só o host chama.</summary>
         public void Apply(int health, int score)
@@ -46,7 +58,7 @@ namespace Arena.Network
             {
                 RespawnTimer = TickTimer.CreateFromSeconds(Runner, RespawnDelay);
                 _hitboxRoot.HitboxRootActive = false;
-                Runner.GetMatch().AnnounceDeath(PlayerId);
+                Runner.GetMatch().AnnounceDeath(Number);
             }
         }
 

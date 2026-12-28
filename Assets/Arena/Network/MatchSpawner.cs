@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Fusion;
 using UnityEngine;
 
@@ -10,6 +11,9 @@ namespace Arena.Network
 
         /// <summary>A partida desta sala, ou null enquanto ela não chega.</summary>
         public NetworkMatch Current { get; set; }
+
+        /// <summary>Os personagens desta sala. Cada um entra ao nascer e sai ao ser removido.</summary>
+        public List<PlayerStatus> Players { get; } = new List<PlayerStatus>();
 
         public void PlayerJoined(PlayerRef player)
         {

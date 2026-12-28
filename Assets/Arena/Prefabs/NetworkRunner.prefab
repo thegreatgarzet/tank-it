@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 4206906937005121204}
   - component: {fileID: 6739668441149279702}
   - component: {fileID: 2361875821166402141}
+  - component: {fileID: 527174179648141642}
   m_Layer: 0
   m_Name: NetworkRunner
   m_TagString: Untagged
@@ -182,3 +183,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Arena.Network.MatchSpawner
   _matchPrefab: {fileID: 5515782534312313596, guid: 14759322dd2d9044aaa9918d7f836ed9, type: 3}
+--- !u!114 &527174179648141642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7222001551673367095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0d98b87505558948ae6b164d5546bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Arena.Network.ImpactPool
+  _impactPrefab: {fileID: 1552871296078088870, guid: 4ee754a84cee81441baa0816fba05b52, type: 3}

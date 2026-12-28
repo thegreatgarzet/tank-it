@@ -13,6 +13,8 @@ namespace Arena.Network
 
         private NetworkMatch _match;
 
+        private readonly List<ScoreRow> _scoreRows = new List<ScoreRow>();
+
         private void OnEnable() => _view.StartClicked += OnStartClicked;
 
         private void OnDisable()
@@ -31,22 +33,16 @@ namespace Arena.Network
                 return;
             }
 
-            // TODO 7: traduza a rede para a tela. A MatchView não pode receber nada do Fusion.
-            //  1. Crie uma List<ScoreRow> com uma linha para cada jogador de _match.Runner.GetPlayers().
-            //     PlayerStatus tem PlayerId, Score, HasInputAuthority (é o jogador deste computador?) e IsWinner.
-            //  2. Ordene com Scoreboard.Rank.
-            //  3. Chame _view.Show(fase, segundos restantes, linhas, é o host?).
-            //     A fase e os segundos estão em _match. Para o host, use _match.HasStateAuthority.
-            List<ScoreRow> scoreRows = new List<ScoreRow>();
+            _scoreRows.Clear();
 
             foreach (PlayerStatus player in _match.Runner.GetPlayers())
             {
-                scoreRows.Add(new ScoreRow(player.Object.InputAuthority.PlayerId, player.Score, player.HasInputAuthority, player.IsWinner));
+                _scoreRows.Add(new ScoreRow(player.Number, player.Score, player.HasInputAuthority, player.IsWinner));
             }
 
-            scoreRows = Scoreboard.Rank(scoreRows);
+            Scoreboard.Rank(_scoreRows);
 
-            _view.Show(_match.Phase, _match.SecondsLeft, scoreRows, _match.HasStateAuthority);
+            _view.Show(_match.Phase, _match.SecondsLeft, _scoreRows, _match.HasStateAuthority);
         }
 
         private void OnStartClicked()

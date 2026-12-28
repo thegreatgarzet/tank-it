@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using System.Linq;
 using Arena.Match;
 using NUnit.Framework;
+using UnityEngine.TestTools.Constraints;
+using Is = NUnit.Framework.Is;
 
 namespace Arena.Tests
 {
@@ -30,11 +32,7 @@ namespace Arena.Tests
 
             bool shouldEnd = MatchFlow.ShouldEnd(players, false);
             List<int> winners = MatchRules.GetWinners(players);
-            // TODO 8: Ana e Beto têm 9 pontos e 25 de vida, e se acertam no mesmo tick com 25 de dano.
-            //  - Resolva o tick com MatchRules.ResolveTick.
-            //  - Confira que a partida deve acabar (ShouldEnd, com o tempo ainda correndo)
-            //    e que os dois vencem (MatchRules.GetWinners). Para listas, use Is.EquivalentTo(new[] { 1, 2 }).
-            //  Depois apague o Assert.Fail.
+
             Assert.That(shouldEnd, Is.True);
             Assert.That(winners, Is.EquivalentTo(new[] { 1, 2 }));
         }
@@ -44,19 +42,20 @@ namespace Arena.Tests
         [Test]
         public void Rank_MaiorPrimeiro_EmpatePeloMenorId()
         {
-            var rows = new[] { new ScoreRow(3, 2), new ScoreRow(2, 5), new ScoreRow(1, 2) };
-
-            Assert.That(Scoreboard.Rank(rows).Select(row => row.Id), Is.EqualTo(new[] { 2, 1, 3 }));
-        }
-
-        [Test]
-        public void Rank_NaoMudaAListaRecebida()
-        {
-            var rows = new List<ScoreRow> { new ScoreRow(1, 0), new ScoreRow(2, 5) };
+            var rows = new List<ScoreRow> { new ScoreRow(3, 2), new ScoreRow(2, 5), new ScoreRow(1, 2) };
 
             Scoreboard.Rank(rows);
 
-            Assert.That(rows.Select(row => row.Id), Is.EqualTo(new[] { 1, 2 }));
+            Assert.That(rows.Select(row => row.Id), Is.EqualTo(new[] { 2, 1, 3 }));
+        }
+
+        [Test]
+        public void Rank_NaoCriaLixo()
+        {
+            var rows = new List<ScoreRow> { new ScoreRow(3, 2), new ScoreRow(2, 5), new ScoreRow(1, 2) };
+            Scoreboard.Rank(rows);
+
+            Assert.That(Garbage.IsCreatedBy(() => { Scoreboard.Rank(rows); }), Is.False);
         }
 
         // --- FormatClock ---

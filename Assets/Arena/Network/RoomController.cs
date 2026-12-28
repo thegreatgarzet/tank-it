@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using System.Threading.Tasks;
 using Arena.Room;
 using Arena.UI;
@@ -15,6 +14,7 @@ namespace Arena.Network
         [SerializeField] private RoomConnection _connection;
 
         private readonly System.Random _random = new System.Random();
+        private int _shownPlayerCount;
 
         private void OnEnable()
         {
@@ -34,10 +34,14 @@ namespace Arena.Network
 
         private void Update()
         {
-            if (_connection.InRoom)
-            {
-                _view.SetPlayerCount(_connection.Runner.ActivePlayers.Count(), RoomConnection.MaxPlayers);
-            }
+            if (!_connection.InRoom) return;
+
+            // O texto só é refeito quando o número muda. Antes, criava uma string por quadro.
+            int count = _connection.Runner.GetPlayers().Count;
+            if (count == _shownPlayerCount) return;
+
+            _shownPlayerCount = count;
+            _view.SetPlayerCount(count, RoomConnection.MaxPlayers);
         }
 
         private async void OnCreateClicked()
@@ -66,7 +70,7 @@ namespace Arena.Network
             try
             {
                 StartGameResult result = await start();
-                if (result.Ok) _view.ShowRoom(code);
+                if (result.Ok) ShowRoom(code);
                 else _view.ShowMenu(RoomMessages.For(result.ShutdownReason));
             }
             catch (Exception exception)
@@ -74,6 +78,13 @@ namespace Arena.Network
                 Debug.LogException(exception);
                 _view.ShowMenu(exception.Message);
             }
+        }
+
+        private void ShowRoom(string code)
+        {
+            _shownPlayerCount = 0;
+            _view.SetCode(code);
+            _view.ShowRoom(code);
         }
 
         private void OnClosed(ShutdownReason reason) => _view.ShowMenu(RoomMessages.For(reason));

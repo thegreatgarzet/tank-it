@@ -11,7 +11,6 @@ namespace Arena.Match
         /// <summary>A partida acaba quando o tempo termina ou quando alguém chega a ScoreLimit.</summary>
         public static bool ShouldEnd(IReadOnlyList<PlayerState> players, bool timeExpired)
         {
-            // TODO 1: devolva true se o tempo acabou OU se algum jogador tem ScoreLimit pontos ou mais.
             foreach (PlayerState p in players)
             {
                 if(p.Score >= ScoreLimit)

@@ -23,6 +23,7 @@ namespace Arena.UI
         private Label _deathNotice;
         private Button _startButton;
         private float _hideNoticeAt;
+        private readonly MatchSnapshot _snapshot = new MatchSnapshot();
 
         private void OnEnable()
         {
@@ -42,10 +43,16 @@ namespace Arena.UI
 
         private void Update() => _deathNotice.EnableInClassList("death-notice--visible", Time.time < _hideNoticeAt);
 
-        public void Hide() => SetVisible(_match, false);
-
-        public void Show(MatchPhase phase, float secondsLeft, IReadOnlyList<ScoreRow> rows, bool isHost)
+        public void Hide()
         {
+            SetVisible(_match, false);
+            _snapshot.Reset();
+        }
+
+        public void Show(MatchPhase phase, float secondsLeft, List<ScoreRow> rows, bool isHost)
+        {
+            if (!_snapshot.Changed(phase, secondsLeft, rows, isHost)) return;
+
             SetVisible(_match, true);
             ShowScores(rows);
 

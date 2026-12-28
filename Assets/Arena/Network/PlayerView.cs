@@ -17,7 +17,7 @@ namespace Arena.Network
         public override void Spawned()
         {
             _status = GetComponent<PlayerStatus>();
-            _body.color = PlayerColors.For(_status.PlayerId);
+            _body.color = PlayerColors.For(_status.Number);
         }
 
         public override void Render()

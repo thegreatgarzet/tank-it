@@ -13,12 +13,14 @@ namespace Arena.Network
         [SerializeField] private LineRenderer _line;
 
         private PlayerCombat _combat;
+        private ImpactPool _impacts;
         private int _lastShot;
         private float _hideAt;
 
         public override void Spawned()
         {
             _combat = GetComponent<PlayerCombat>();
+            _impacts = Runner.GetComponent<ImpactPool>();
             _lastShot = _combat.ShotCount;
         }
 
@@ -27,8 +29,13 @@ namespace Arena.Network
             if (_combat.ShotCount > _lastShot)
             {
                 _line.SetPosition(0, _combat.ShotStart);
-                _line.SetPosition(1, StopAtWall(_combat.ShotStart, _combat.ShotEnd));
+                Vector2 end = StopAtWall(_combat.ShotStart, _combat.ShotEnd);
+                _line.SetPosition(1, end);
                 _hideAt = Time.time + Duration;
+
+                // Sem clarão quando o tiro acaba no ar, no fim do alcance.
+                bool hitSomething = Vector2.Distance(_combat.ShotStart, end) < PlayerCombat.Range - 0.01f;
+                if (hitSomething) _impacts.Show(end);
             }
 
             _lastShot = _combat.ShotCount;
