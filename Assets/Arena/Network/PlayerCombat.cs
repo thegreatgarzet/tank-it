@@ -17,6 +17,9 @@ namespace Arena.Network
 
         [Networked] private TickTimer Cooldown { get; set; }
 
+        /// <summary>Para onde o canhão aponta. Fica na rede para todos verem a mira de todos.</summary>
+        [Networked] public Vector2 AimDirection { get; private set; }
+
         // Último tiro, para desenhar o traço em todas as telas.
         [Networked] public int ShotCount { get; private set; }
         [Networked] public Vector2 ShotStart { get; private set; }
@@ -29,16 +32,24 @@ namespace Arena.Network
         {
             _status = GetComponent<PlayerStatus>();
             _resolver = Runner.GetComponent<CombatResolver>();
+
+            // Nasce apontando para o centro da arena.
+            if (HasStateAuthority) AimDirection = transform.position.x > 0f ? Vector2.left : Vector2.right;
         }
 
         /// <summary>Roda no host e no dono do personagem, como o movimento.</summary>
         public override void FixedUpdateNetwork()
         {
-            if (!_status.CanFight || !GetInput(out PlayerInputData data) || !data.Fire) return;
+            if (!_status.IsAlive || !GetInput(out PlayerInputData data)) return;
 
             // Normaliza de novo: o valor veio do cliente e pode estar adulterado.
             Vector2 direction = data.Aim.normalized;
             if (direction == Vector2.zero) return;
+
+            // A mira vale mesmo sem atirar.
+            AimDirection = direction;
+
+            if (!_status.CanFight || !data.Fire) return;
 
             if (!Cooldown.ExpiredOrNotRunning(Runner))
             {

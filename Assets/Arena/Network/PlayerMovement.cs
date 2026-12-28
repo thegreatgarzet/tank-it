@@ -10,9 +10,18 @@ namespace Arena.Network
     {
         [Networked] public Vector2 KnockbackVelocity { get; private set; }
 
+        /// <summary>Última direção em que o jogador andou. O empurrão não muda.</summary>
+        [Networked] public Vector2 Facing { get; private set; }
+
         private PlayerStatus _status;
 
-        public override void Spawned() => _status = GetComponent<PlayerStatus>();
+        public override void Spawned()
+        {
+            _status = GetComponent<PlayerStatus>();
+
+            // Nasce de frente para o centro da arena.
+            if (HasStateAuthority) Facing = transform.position.x > 0f ? Vector2.left : Vector2.right;
+        }
 
         /// <summary>Começa um empurrão. Só o host chama, quando um tiro acerta este jogador.</summary>
         public void AddKnockback(Vector2 direction)
@@ -38,6 +47,10 @@ namespace Arena.Network
                 Vector2 newPosition = PlayerMotor.Step(transform.position, data.Move, Runner.DeltaTime);
 
                 transform.position = newPosition;
+
+                // Parado, continua virado para o último lado.
+                Vector2 direction = data.Move.normalized;
+                if (direction != Vector2.zero) Facing = direction;
             }
 
             transform.position = PlayerMotor.Push(transform.position, KnockbackVelocity, Runner.DeltaTime);

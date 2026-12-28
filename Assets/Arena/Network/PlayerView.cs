@@ -4,20 +4,38 @@ using UnityEngine;
 
 namespace Arena.Network
 {
-    /// <summary>Aparência do jogador: uma cor por jogador, um anel em volta do seu e a barra de vida.</summary>
+    /// <summary>
+    /// Aparência do jogador: o tanque na cor dele, um anel em volta do seu e a barra de vida.
+    /// O corpo vira para onde o jogador anda e o canhão, para onde ele mira.
+    /// </summary>
     public class PlayerView : NetworkBehaviour
     {
+        private const float BodyTurnSpeed = 720f; // Graus por segundo.
+
         [SerializeField] private SpriteRenderer _body;
+        [SerializeField] private SpriteRenderer _turret;
         [SerializeField] private GameObject _localPlayerRing;
         [SerializeField] private GameObject _healthBar;
         [SerializeField] private Transform _healthFill;
 
         private PlayerStatus _status;
+        private PlayerMovement _movement;
+        private PlayerCombat _combat;
+        private PropertyReader<Vector2> _aimReader;
 
         public override void Spawned()
         {
             _status = GetComponent<PlayerStatus>();
-            _body.color = PlayerColors.For(_status.Number);
+            _movement = GetComponent<PlayerMovement>();
+            _combat = GetComponent<PlayerCombat>();
+            _aimReader = GetPropertyReader<Vector2>(typeof(PlayerCombat), nameof(PlayerCombat.AimDirection));
+
+            Color color = PlayerColors.For(_status.Number);
+            _body.color = color;
+            _turret.color = color;
+
+            _body.transform.rotation = LookAt(_movement.Facing);
+            _turret.transform.rotation = LookAt(_combat.AimDirection);
         }
 
         public override void Render()
@@ -28,7 +46,27 @@ namespace Arena.Network
             _healthBar.SetActive(_status.IsAlive);
 
             _body.enabled = _status.IsAlive;
+            _turret.enabled = _status.IsAlive;
+            Turn();
             _localPlayerRing.SetActive(HasInputAuthority && _status.IsAlive);
+        }
+
+        private void Turn()
+        {
+            // O teclado muda de direção de uma vez, então o corpo gira aos poucos até ela.
+            _body.transform.rotation = Quaternion.RotateTowards(
+                _body.transform.rotation, LookAt(_movement.Facing), BodyTurnSpeed * Time.deltaTime);
+
+            // A mira chega uma vez por tick. O interpolador calcula o valor entre dois ticks, para o canhão não girar aos trancos.
+            var interpolator = new NetworkBehaviourBufferInterpolator(_combat);
+            Vector2 aim = interpolator ? interpolator.Vector2(_aimReader) : _combat.AimDirection;
+            if (aim != Vector2.zero) _turret.transform.rotation = LookAt(aim);
+        }
+
+        // Os desenhos apontam para a direita, que é o ângulo zero.
+        private static Quaternion LookAt(Vector2 direction)
+        {
+            return Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
         }
     }
 }

@@ -2,7 +2,7 @@
     <Style src="Room.uss" />
     <ui:VisualElement name="menu" class="menu" picking-mode="Ignore">
         <ui:VisualElement class="panel">
-            <ui:Label text="Arena" class="title" />
+            <ui:Label text="Tank It!" class="title" />
             <ui:Button name="create" text="Criar sala" class="button button--primary" />
             <ui:Label text="ou entre com um código" class="hint" />
             <ui:TextField name="code" max-length="12" class="code-field" />
