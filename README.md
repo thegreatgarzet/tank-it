@@ -6,6 +6,10 @@ Arena de tanques 2D, vista de cima, para 2 a 4 jogadores, com autoridade do host
 
 Cada partida dura 2 minutos ou até alguém fazer 10 pontos. Quem cai pode voltar em até 60 segundos com os mesmos pontos.
 
+## Baixar e jogar
+
+[Baixe a versão para Windows](https://github.com/thegreatgarzet/tank-it/releases/latest), extraia o `.zip` e abra `Tank It!.exe`. Um jogador cria a sala e passa o código aos outros. São precisos 2 jogadores: para testar sozinho, abra o jogo duas vezes.
+
 ## Telas
 
 ![Combate com três jogadores, visto pelo Jogador 2](Docs/screenshots/01-combate.png)
